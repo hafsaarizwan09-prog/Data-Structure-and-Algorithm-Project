@@ -31,7 +31,8 @@ Book* findBook(int bookID) {
             return current;
         }
         current = current->next;
-    } while (current != head);
+    } 
+        while (current != head);
 
     return nullptr;
 }
@@ -45,7 +46,8 @@ void displayBookInfo(Book* book) {
 
     if (!book->available) {
         cout << "Issued To: " << book->issuedTo << '\n';
-    } else {
+    } 
+    else {
         cout << "Issued To: Not issued\n";
     }
 
@@ -79,7 +81,8 @@ void addBook() {
         head = tail = newBook;
         newBook->next = newBook;
         newBook->prev = newBook;
-    } else {
+    } 
+    else {
         newBook->prev = tail;
         newBook->next = head;
         tail->next = newBook;
@@ -102,7 +105,8 @@ void displayBooks() {
     do {
         displayBookInfo(current);
         current = current->next;
-    } while (current != head);
+    }
+        while (current != head);
 }
 
 void reverseDisplay() {
@@ -110,28 +114,27 @@ void reverseDisplay() {
         cout << "\nNo books available.\n";
         return;
     }
-
     Book* current = tail;
     cout << "\n====== BOOKS IN REVERSE ======\n";
 
     do {
         displayBookInfo(current);
         current = current->prev;
-    } while (current != tail);
+    } 
+        while (current != tail);
 }
-
 int countBooks() {
     if (isEmpty()) {
         return 0;
     }
-
     int count = 0;
     Book* current = head;
 
     do {
         count++;
         current = current->next;
-    } while (current != head);
+    }
+        while (current != head);
 
     return count;
 }
@@ -182,7 +185,6 @@ void deleteBook() {
         cout << "Book not found.\n";
         return;
     }
-
     if (!target->available) {
         cout << "Cannot delete this book. It is currently issued to "
              << target->issuedTo << ".\n";
@@ -192,19 +194,21 @@ void deleteBook() {
     if (target == head && target == tail) {
         head = nullptr;
         tail = nullptr;
-    } else if (target == head) {
+    } 
+    else if (target == head) {
         head = head->next;
         head->prev = tail;
         tail->next = head;
-    } else if (target == tail) {
+    }
+    else if (target == tail) {
         tail = tail->prev;
         tail->next = head;
         head->prev = tail;
-    } else {
+    } 
+    else {
         target->prev->next = target->next;
         target->next->prev = target->prev;
     }
-
     delete target;
     cout << "Book deleted successfully.\n";
 }
@@ -229,7 +233,8 @@ void searchByID() {
         }
 
         current = current->next;
-    } while (current != head);
+    }
+        while (current != head);
 
     cout << "Book Not Found.\n";
 }
@@ -256,7 +261,8 @@ void searchByTitle() {
         }
 
         current = current->next;
-    } while (current != head);
+    } 
+        while (current != head);
 
     cout << "Book Not Found.\n";
 }
@@ -348,7 +354,8 @@ void searchBooksMenu() {
             default:
                 cout << "Invalid choice. Try again.\n";
         }
-    } while (choice != 3);
+    } 
+        while (choice != 3);
 }
 
 void bookManagementMenu() {
@@ -393,7 +400,8 @@ void bookManagementMenu() {
             default:
                 cout << "Invalid choice. Try again.\n";
         }
-    } while (choice != 6);
+    }
+        while (choice != 6);
 }
 
 int main() {
@@ -438,7 +446,8 @@ int main() {
             default:
                 cout << "Invalid choice. Try again.\n";
         }
-    } while (choice != 6);
+    }
+        while (choice != 6);
 
     while (!isEmpty()) {
         Book* temp = head;
@@ -446,14 +455,13 @@ int main() {
         if (head == tail) {
             head = nullptr;
             tail = nullptr;
-        } else {
+        } 
+        else {
             head = head->next;
             head->prev = tail;
             tail->next = head;
         }
-
         delete temp;
     }
-
     return 0;
 }
