@@ -42,8 +42,6 @@ int top = -1;
 QueueNode* front = nullptr;
 QueueNode* rear = nullptr;
 
-// ---------- INPUT VALIDATION HELPERS ----------
-
 void cleanupMemory();
 
 // Reads a complete integer line and rejects letters, decimals, and extra characters.
@@ -88,8 +86,6 @@ string readNonEmptyLine(const string& prompt) {
         cout << "This field cannot be empty. Please try again.\n";
     }
 }
-
-// ---------- BASIC DSA OPERATIONS ----------
 
 bool isBookListEmpty() {
     return head == nullptr;
@@ -354,8 +350,6 @@ void deleteBook() {
     cout << "Book deleted successfully.\n";
 }
 
-// ---------- SEARCH ----------
-
 void searchByID() {
     int id = readInt("\nEnter Book ID to search: ");
     if (id <= 0) {
@@ -394,8 +388,6 @@ void searchByTitle() {
 
     cout << "Book not found.\n";
 }
-
-// ---------- QUEUE: WAITING LIST ----------
 
 void enqueue() {
     int id = readInt("\nEnter Book ID for waiting request: ");
@@ -454,8 +446,6 @@ void displayQueue() {
     cout << "==========================================\n";
 }
 
-// When a book is returned, assign it to the earliest waiting request for that ID.
-// Requests for other book IDs remain in their original FIFO order.
 void assignToNextWaitingStudent(Book* book) {
     QueueNode* previous = nullptr;
     QueueNode* current = front;
@@ -493,8 +483,6 @@ void assignToNextWaitingStudent(Book* book) {
 
     cout << "Book automatically assigned to " << nextStudent << ".\n";
 }
-
-// ---------- ISSUE AND RETURN ----------
 
 void issueBook() {
     int id = readInt("\nEnter Book ID to issue: ");
@@ -592,7 +580,6 @@ void sortBooksMenu() {
             }
 
             if (choice == 1) {
-                // Bubble Sort by Book ID, ascending.
                 for (int i = 0; i < total - 1; i++) {
                     for (int j = 0; j < total - i - 1; j++) {
                         if (bookArray[j]->id > bookArray[j + 1]->id) {
@@ -605,7 +592,6 @@ void sortBooksMenu() {
 
                 cout << "\n========== BOOKS SORTED BY ID (ASCENDING) ==========\n";
             } else {
-                // Insertion Sort by Book Title, alphabetical ascending.
                 for (int i = 1; i < total; i++) {
                     Book* key = bookArray[i];
                     int j = i - 1;
@@ -624,8 +610,6 @@ void sortBooksMenu() {
             for (int i = 0; i < total; i++) {
                 displayBookInfo(bookArray[i]);
             }
-
-            // Delete only the temporary pointer array, never the catalogue nodes.
             delete[] bookArray;
             cout << "\nSorting completed. Original catalogue links remain unchanged.\n";
         } else if (choice == 3) {
@@ -638,7 +622,6 @@ void sortBooksMenu() {
 }
 
 // ---------- SUBMENUS ----------
-
 void bookManagementMenu() {
     int choice;
     do {
@@ -742,7 +725,6 @@ void cleanupMemory() {
         delete temp;
     }
 
-    // Delete every dynamically allocated waiting queue node.
     while (!isQueueEmpty()) {
         QueueNode* temp = front;
         front = front->next;
